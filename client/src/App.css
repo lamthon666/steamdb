@@ -1,0 +1,188 @@
+/* ============================================
+   App.css - SteamDB Custom Styles
+   ============================================ */
+
+/* ---- Page Transition Animations ---- */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 8px rgba(0, 170, 255, 0.4); }
+  50%       { box-shadow: 0 0 20px rgba(0, 170, 255, 0.8); }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---- Tab Content Animation ---- */
+.tab-content {
+  animation: fadeSlideUp 0.25s ease forwards;
+}
+
+/* ---- Back Button ---- */
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #8f98a0;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid #20242b;
+  background: #1b1e25;
+  transition: all 0.2s ease;
+  margin-bottom: 16px;
+}
+.back-btn:hover {
+  color: #fff;
+  border-color: #00aaff40;
+  background: #20252e;
+  transform: translateX(-3px);
+}
+.back-btn svg {
+  transition: transform 0.2s ease;
+}
+.back-btn:hover svg {
+  transform: translateX(-3px);
+}
+
+/* ---- Skeleton Loading ---- */
+.skeleton {
+  background: linear-gradient(90deg, #1f232b 25%, #252930 50%, #1f232b 75%);
+  background-size: 200% auto;
+  animation: shimmer 1.4s linear infinite;
+  border-radius: 6px;
+}
+
+/* ---- Toast Notification ---- */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: #1f232b;
+  border: 1px solid #20242b;
+  color: #e2e8f0;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  animation: slideDown 0.3s ease, fadeIn 0.3s ease;
+  pointer-events: all;
+  max-width: 320px;
+}
+.toast.success { border-color: #a4d00740; }
+.toast.error   { border-color: #ff555540; }
+.toast.info    { border-color: #00aaff40; }
+
+/* ---- Pulse glow for online indicator ---- */
+.online-dot {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* ---- Scrollbar custom ---- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #161920;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2e38;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3e4451;
+}
+
+/* ---- Hero / Login Landing page ---- */
+.login-hero {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  animation: fadeSlideUp 0.4s ease forwards;
+}
+
+.login-card {
+  background: linear-gradient(135deg, #1b1e25 0%, #1f2330 100%);
+  border: 1px solid #20242b;
+  border-radius: 20px;
+  padding: 48px 40px;
+  max-width: 480px;
+  width: 100%;
+  box-shadow: 0 32px 64px rgba(0,0,0,0.5), 0 0 0 1px rgba(0,170,255,0.05);
+}
+
+.steam-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: linear-gradient(135deg, #1b90d8, #1a6fa8);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 14px 32px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 16px rgba(27, 144, 216, 0.35);
+  width: 100%;
+  margin-top: 24px;
+}
+.steam-btn:hover {
+  background: linear-gradient(135deg, #2299e0, #1a7ec0);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(27, 144, 216, 0.5);
+}
+.steam-btn:active {
+  transform: translateY(0);
+}
