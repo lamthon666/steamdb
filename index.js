@@ -1,13 +1,13 @@
+// Load DNS & SNI bypass và global.fetch đầu tiên trước các modules khác
+require('./patch');
+global.fetch = require('node-fetch');
+
 const express = require('express');
 const cors = require('cors');
 const session = require('express-session');
-const passport = require('./passport-setup'); // Tách riêng Passport Config
+const passport = require('./passport-setup'); // Passport Config
 const { initDatabase } = require('./db');
 const { fetchAndSaveHistory, checkWatchlistPrices } = require('./cron/historyCron');
-
-// Load DNS & SNI bypass
-require('./patch');
-global.fetch = require('node-fetch');
 
 const app = express();
 const PORT = 5000;
@@ -24,7 +24,11 @@ app.use(session({
   secret: 'steamdb-super-secret-key',
   resave: false,
   saveUninitialized: false,
-  cookie: { secure: false, maxAge: 24 * 60 * 60 * 1000 }
+  cookie: {
+    secure: false,
+    maxAge: 24 * 60 * 60 * 1000,
+    sameSite: 'lax'
+  }
 }));
 
 app.use(passport.initialize());

@@ -191,11 +191,17 @@ function App() {
 
   // ---- Fetch Current User ----
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('login_error')) {
+      showToast('Đăng nhập Steam thất bại hoặc bị hủy. Vui lòng thử lại!', 'error');
+      window.history.replaceState({}, '', window.location.pathname);
+    }
+
     fetch('http://localhost:5000/api/user', { credentials: 'include' })
       .then(res => res.json())
       .then(data => { if (data.success) setCurrentUser(data.user); })
       .catch(() => {});
-  }, []);
+  }, [showToast]);
 
   // ---- Fetch User Games & Extra ----
   useEffect(() => {

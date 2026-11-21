@@ -18,7 +18,7 @@ const Navbar: React.FC<NavbarProps> = ({ currentUser, currency, onCurrencyChange
   const [suggestions, setSuggestions] = useState<any[]>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const debounceRef = useRef<any>(null);
-  const wrapperRef = useRef<HTMLDivElement>(null);
+  const wrapperRef = useRef<HTMLFormElement>(null);
 
   const handleLogin = () => {
     window.location.href = 'http://localhost:5000/auth/steam';

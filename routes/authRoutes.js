@@ -9,15 +9,21 @@ router.get('/steam',
 );
 
 router.get('/steam/return',
-  passport.authenticate('steam', { failureRedirect: FRONTEND_URL }),
+  passport.authenticate('steam', { failureRedirect: `${FRONTEND_URL}?login_error=1` }),
   function(req, res) {
     res.redirect(FRONTEND_URL);
   }
 );
 
-router.get('/logout', (req, res) => {
+router.get('/logout', (req, res, next) => {
   req.logout((err) => {
-    res.redirect(FRONTEND_URL);
+    if (err) {
+      console.error('Lỗi khi logout:', err);
+    }
+    req.session.destroy(() => {
+      res.clearCookie('connect.sid');
+      res.redirect(FRONTEND_URL);
+    });
   });
 });
 
